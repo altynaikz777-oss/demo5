@@ -1,0 +1,58 @@
+body {
+  background-color: rgb(234, 234, 110);
+  display: flex;
+  flex-direction: column;
+}
+.container {
+  background-color: #fff;
+  width: 800px;
+  height: 1000px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  margin-left: 300px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+.top button {
+  background-color: rgb(234, 234, 110);
+  width: 100px;
+  height: 40px;
+  border-radius: 10px;
+  margin-left: 20px;
+  border: none;
+}
+.top input {
+  width: 600px;
+  height: 30px;
+}
+.sary {
+  width: 350px;
+  margin-left: -20px;
+  height: 100px;
+  background-color: yellow;
+}
+.image {
+  width: 300px !important;
+  height: 200px !important;
+}
+.all {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 200px;
+  margin-top: 50px;
+}
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.instr {
+  display: none;
+}

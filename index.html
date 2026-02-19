@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Demo5</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top">
+        <input type="text" placeholder="search a meal.." id="searchInput" />
+        <button id="search">Search</button>
+        <button id="songy">Bassai</button>
+      </div>
+      <div class="reciepe"></div>
+      <div class="instr"></div>
+    </div>
+  </body>
+  <script>
+    const reciepe = document.querySelector(".reciepe");
+    const searchBtn = document.querySelector("#search");
+    const searchInput = document.querySelector("#searchInput");
+    const songy = document.querySelector("#songy");
+    const instr = document.querySelector(".instr");
+
+    let globalMeals = [];
+
+    searchBtn.addEventListener("click", async function () {
+      const searchValue = searchInput.value.trim();
+      if (!searchValue) return;
+
+      const URL = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchValue}`;
+      const promise = await fetch(URL);
+      const data = await promise.json();
+
+      globalMeals = data.meals;
+
+      reciepe.innerHTML = "";
+      reciepe.style.display = "flex";
+      instr.style.display = "none";
+
+      if (globalMeals) {
+        for (let i = 0; i < globalMeals.length; i++) {
+          const meal = globalMeals[i];
+
+          const div = document.createElement("div");
+          div.innerHTML = `
+                <div class="all" style="display: flex; flex-direction: column; margin: 10px; border: 1px solid #ccc">
+                    <img src="${meal.strMealThumb}" alt="" style="width: 200px" />
+                    <div class="sary">
+                        <h1>${meal.strMeal}</h1>
+                        <span>${meal.strArea}</span>
+                    </div>
+                </div>`;
+          reciepe.appendChild(div);
+        }
+      }
+    });
+
+    songy.addEventListener("click", function () {
+      reciepe.style.display = "none";
+      instr.style.display = "block";
+      instr.innerHTML = "";
+
+      for (let i = 0; i < globalMeals.length; i++) {
+        const meal = globalMeals[i];
+
+        const divpane = document.createElement("div");
+        divpane.style.marginBottom = "20px";
+        divpane.innerHTML = `
+            <h3>${meal.strMeal}</h3>
+            <p>${meal.strInstructions}</p>
+            <hr>`;
+        instr.appendChild(divpane);
+      }
+    });
+  </script>
+</html>
